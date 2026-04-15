@@ -1,9 +1,5 @@
 # H1D024136-PraktikumKB-Pertemuan4
 
-## Penjelasan Source Code (`tugas_pert4.py`)
-
-Biar makin paham gimana kode program ini jalan, kita bedah pelan-pelan ya bagian-bagian kodenya:
-
 ### 1. Knowledge Base (Basis Pengetahuan)
 Di bagian atas kode, ada variabel `database_kerusakan`. Ini ibarat otaknya si pakar yang nyimpen catatan penyakit (kerusakan) lengkap dengan gejala-gejalanya dan cara benerinnya.
 Kita pakai struktur data **Dictionary** di Python biar rapi dan gampang diproses. Tiap kerusakan punya dua poin utama:
