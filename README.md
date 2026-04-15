@@ -1,12 +1,5 @@
 # H1D024136-PraktikumKB-Pertemuan4
 
-
-## Sekilas Tentang Program Ini
-
-Program ini dibikin pakai **Python** dengan antarmuka grafis atau GUI dari **Tkinter**. Jadi, pas dijalankan, program bakal nanya beberapa pertanyaan soal gejala yang dialami komputermu, kayak "Apakah komputer sering restart sendiri?" atau "Apakah muncul Blue Screen?". Kamu tinggal jawab **YA** atau **TIDAK**. 
-
-Nanti di akhir, program bakal mikir dan nampilin kemungkinan kerusakan yang dialami komputermu beserta persentase kecocokannya dan solusinya.
-
 ## Penjelasan Source Code (`tugas_pert4.py`)
 
 Biar makin paham gimana kode program ini jalan, kita bedah pelan-pelan ya bagian-bagian kodenya:
