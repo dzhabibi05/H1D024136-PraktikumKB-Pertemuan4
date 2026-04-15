@@ -1,10 +1,5 @@
 # H1D024136-PraktikumKB-Pertemuan4
 
-
-## Analisis Source Code (`tugas_pert4.py`)
-
-Berikut adalah penjabaran formal mengenai arsitektur kode sumber pada program ini:
-
 ### 1. Knowledge Base (Basis Pengetahuan)
 Basis pengetahuan pada program direpresentasikan dalam variabel `database_kerusakan`. Struktur data yang digunakan adalah **Dictionary**, yang efisien untuk memetakan nama kerusakan berdasarkan data terkait. Konfigurasi setiap jenis kerusakan memuat dua entitas utama:
 - `gejala`: Diklasifikasikan menggunakan tipe data *Set* (`{...}`). Implementasi himpunan *Set* ini krusial untuk memfasilitasi algoritma pencarian kecocokan elemen secara irisan (algoritma *intersection*).
@@ -15,14 +10,14 @@ Variabel `semua_gejala` merupakan struktur data *List* yang memuat himpunan *Tup
 
 ### 3. Mesin Inferensi
 Logika pengambilan keputusan dan penalaran ditangani oleh fungsi utama `diagnosa(gejala_user)`. 
-Algoritma yang diadopsi adalah metode **Forward Chaining** (Penalaran berbasis konklusi fakta maju). Alur pemrosesannya berjalan sebagai berikut:
+Alur pemrosesannya berjalan sebagai berikut:
 - Mesin memeriksa keseluruhan *database* daftar kerusakan pada aplikasi.
 - Proses kalkulasi menerapkan operator *intersection* / irisan himpunan (menggunakan simbol sintaks `&` pada tipe *Set*) antara kumpulan data gejala di basis pengetahuan dengan fakta masukan *user* yang merespons persetujuan "YA".
 - Apabila terdapat subset kemunculan kondisi yang relevan (selaras), dihitung formula kecocokan: `(jumlah sampel gejala relevan / total volume gejala indikator) * 100`.
 - Algoritma melakukan *sorting* untuk mengeluarkan presisi diagnosis tertata, diurutkan mulai dari parameter presentase probabilitas kerusakan paling tinggi mendatar ke batas paling rendah.
 
 ### 4. Antarmuka Pengguna/GUI (Tkinter Application)
-Struktur perancangan visual dikelola oleh *Class* OOP bernama `AplikasiPakarKomputer` memakai ekstensi standar `tkinter`. Siklus *lifecycle* antarmukanya beroperasi melalui tahap-tahapan ini:
+Struktur perancangan visual dikelola oleh *Class* OOP bernama `AplikasiPakarKomputer` memakai library `tkinter`. Siklus *lifecycle* antarmukanya beroperasi melalui tahap-tahapan ini:
 - Menginisialisasi *mainframe windowing* berdimensi presisi (400x250 piksel).
 - Merender pelabelan sambutan awal bersama *triggering button* eksekutor "Mulai Diagnosa".
 - Selama siklus interaksi kuesioner diagnosis, variabel konter `self.indeks_pertanyaan` mencatat tahapan jejak antrian pertanyaan saat ini, dibalut tombol interaksi "YA" dan "TIDAK".
