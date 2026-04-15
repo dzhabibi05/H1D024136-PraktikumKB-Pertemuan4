@@ -1,36 +1,40 @@
 # H1D024136-PraktikumKB-Pertemuan4
 
+
+## Analisis Source Code (`tugas_pert4.py`)
+
+Berikut adalah penjabaran formal mengenai arsitektur kode sumber pada program ini:
+
 ### 1. Knowledge Base (Basis Pengetahuan)
-Di bagian atas kode, ada variabel `database_kerusakan`. Ini ibarat otaknya si pakar yang nyimpen catatan penyakit (kerusakan) lengkap dengan gejala-gejalanya dan cara benerinnya.
-Kita pakai struktur data **Dictionary** di Python biar rapi dan gampang diproses. Tiap kerusakan punya dua poin utama:
-- `gejala`: Disimpan pakai *Set* `{...}` yang isinya kode gejala. Pakai *set* ini ngebantu banget biar gampang nyocokkin data nanti (tinggal cari irisannya).
-- `solusi`: Teks saran perbaikan buat mengatasi kerusakan tersebut.
+Basis pengetahuan pada program direpresentasikan dalam variabel `database_kerusakan`. Struktur data yang digunakan adalah **Dictionary**, yang efisien untuk memetakan nama kerusakan berdasarkan data terkait. Konfigurasi setiap jenis kerusakan memuat dua entitas utama:
+- `gejala`: Diklasifikasikan menggunakan tipe data *Set* (`{...}`). Implementasi himpunan *Set* ini krusial untuk memfasilitasi algoritma pencarian kecocokan elemen secara irisan (algoritma *intersection*).
+- `solusi`: Berupa luaran untaian teks (String) yang merinci manual langkah perbaikan teknis berurutan untuk memperbaiki kerusakan.
 
-### 2. Daftar Semua Pertanyaan (Gejala)
-Berikutnya ada variabel list `semua_gejala` yang isinya pasangan antara *kode gejala* dan *pertanyaan* yang bakal ditampilin di layar. Daftar ini jadi patokan program buat ngelempar pertanyaan satu per satu ke kamu berurutan.
+### 2. Daftar Gejala Eksekusi
+Variabel `semua_gejala` merupakan struktur data *List* yang memuat himpunan *Tuple* antara identitas *kode gejala* sistematis dan deskripsi string *pertanyaan luaran* yang dirender pada antarmuka aplikasi. Kumpulan data ini digunakan secara sekuensial bagi program untuk memunculkan antrian kuesioner.
 
-### 3. Mesin Inferensi (Logika Nebak Kerusakan)
-Ini bagian intinya, ada di dalam fungsi `diagnosa(gejala_user)`. 
-Cara kerjanya pakai pendekatan **Forward Chaining**. Intinya, dia ngumpulin fakta (jawaban dari kamu) dulu, baru narik kesimpulannya.
-- Program ngecek setiap data kerusakan yang ada di database.
-- Terus nyari **irisan** antara gejala yang ada di database dengan gejala yang kamu jawab "YA". Nah ini keuntungannya kita pakai tipe data *Set* di awal, cari irisannya cukup pakai simbol `&`.
-- Kalau ada gejala yang nyangkut/cocok, program bakal ngitung persentase kecocokannya dengan rumus: `(jumlah gejala cocok / total gejala di kerusakan tersebut) * 100`.
-- Terakhir, hasilnya dimasukkan ke list dan langsung diurutin dari persentase kecocokan yang paling tinggi ke yang paling rendah.
+### 3. Mesin Inferensi
+Logika pengambilan keputusan dan penalaran ditangani oleh fungsi utama `diagnosa(gejala_user)`. 
+Algoritma yang diadopsi adalah metode **Forward Chaining** (Penalaran berbasis konklusi fakta maju). Alur pemrosesannya berjalan sebagai berikut:
+- Mesin memeriksa keseluruhan *database* daftar kerusakan pada aplikasi.
+- Proses kalkulasi menerapkan operator *intersection* / irisan himpunan (menggunakan simbol sintaks `&` pada tipe *Set*) antara kumpulan data gejala di basis pengetahuan dengan fakta masukan *user* yang merespons persetujuan "YA".
+- Apabila terdapat subset kemunculan kondisi yang relevan (selaras), dihitung formula kecocokan: `(jumlah sampel gejala relevan / total volume gejala indikator) * 100`.
+- Algoritma melakukan *sorting* untuk mengeluarkan presisi diagnosis tertata, diurutkan mulai dari parameter presentase probabilitas kerusakan paling tinggi mendatar ke batas paling rendah.
 
-### 4. Tampilan Antarmuka (GUI)
-Bagian class `AplikasiPakarKomputer` ini murni buat ngurusin visual program pakai pustaka bawaan python, yaitu `tkinter`. Alurnya begini:
-- Bikin jendela utama kotak biasa (ukuran 400x250).
-- Nampilin teks sambutan dan tombol "Mulai Diagnosa".
-- Pas tombol kamu klik, program bakal nampilin pertanyaan dan ganti tombolnya jadi "YA" dan "TIDAK". Ada variabel penghitung bernama `self.indeks_pertanyaan` buat ngelacak kita lagi ada di pertanyaan ke berapa.
-- Setiap memencet "YA", kode gejalanya bakal dicatat dan dimasukkin ke dalam list `self.gejala_terpilih`.
-- Terus program ngulangin nampilin pertanyaan ke layar sampai beres habis.
-- Pas dipenghujung pertanyaan, program otomatis manggil fungsi `proses_hasil()` yang langsung ngoper jawaban kamu ke Mesin Inferensi (`diagnosa()`).
-- Taraaa! Hasil akhirnya bakal ditongolin dalam bentuk kotak pesan *pop-up* (*messagebox*).
+### 4. Antarmuka Pengguna/GUI (Tkinter Application)
+Struktur perancangan visual dikelola oleh *Class* OOP bernama `AplikasiPakarKomputer` memakai ekstensi standar `tkinter`. Siklus *lifecycle* antarmukanya beroperasi melalui tahap-tahapan ini:
+- Menginisialisasi *mainframe windowing* berdimensi presisi (400x250 piksel).
+- Merender pelabelan sambutan awal bersama *triggering button* eksekutor "Mulai Diagnosa".
+- Selama siklus interaksi kuesioner diagnosis, variabel konter `self.indeks_pertanyaan` mencatat tahapan jejak antrian pertanyaan saat ini, dibalut tombol interaksi "YA" dan "TIDAK".
+- Setiap persetujuan penekanan komando ("YA") akan mendorong fungsi sisipan parameter pada *List* memori log `self.gejala_terpilih`.
+- Siklus pengulangan interaksi (looper) berjalan hingga kuesioner melampaui rentangan total batasan variabel riwayat panjang pertanyaan.
+- Terminasi tahapan pertanyaan akan mengalihkan perintah ke *Method* rujukan fungsi sinkron `proses_hasil()`, yang lantas mengekstrak log daftar hasil pengujian gejala untuk ditransmisikan kepada Mesin Inferensi Utama (`diagnosa()`).
+- Data kalkulatif disajikan final ke muka panel notifikasi layar via utilisasi modul internal `messagebox`.
 
 ## Cara Menjalankan Program
+
+Pastikan *environment* Python standar telah terinstal di dalam komputer. Jalankan aplikasi melalui instruksi CLI Terminal bawaan sebagai berikut:
 
 ```bash
 python tugas_pert4.py
 ```
-
-Terus tinggal klik-klik aja sesuai keadaan komputermu!
